@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h2>Faculty Dashboard – {{ course }}</h2>
+    <a href="/logout" class="logout">Logout</a>
+  </div>
+
+  <form method="POST" class="card grid">
+    <input name="student_id" placeholder="Student ID" required>
+
+    <input name="assignment_scored" placeholder="Assignment Scored" required>
+    <input name="assignment_total" placeholder="Assignment Total" required>
+
+    <input name="test1_scored" placeholder="Test 1 Scored" required>
+    <input name="test1_total" placeholder="Test 1 Total" required>
+
+    <input name="test2_scored" placeholder="Test 2 Scored" required>
+    <input name="test2_total" placeholder="Test 2 Total" required>
+
+    <input name="test3_scored" placeholder="Test 3 Scored" required>
+    <input name="test3_total" placeholder="Test 3 Total" required>
+
+    <button>Update Marks</button>
+  </form>
+
+  <div class="card">
+    <h3>Students – {{ course }}</h3>
+    <table>
+      <tr>
+        <th>ID</th><th>Name</th>
+        <th>Assignment</th><th>Test1</th><th>Test2</th><th>Test3</th>
+        <th>Total</th><th>Average %</th>
+      </tr>
+      {% for s in students %}
+      <tr>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+        <td>{{ s[6] }}/{{ s[7] }}</td>
+        <td>{{ s[8] }}/{{ s[9] }}</td>
+        <td>{{ s[10] }}/{{ s[11] }}</td>
+        <td>{{ s[12] }}/{{ s[13] }}</td>
+        <td>{{ s[14] }}/{{ s[15] }}</td>
+        <td>{{ s[16] }}%</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+</body>
+</html>

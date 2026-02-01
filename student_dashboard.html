@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h2>Student Dashboard</h2>
+    <a href="/logout" class="logout">Logout</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>Assignment</th><td>{{ student[6] }}/{{ student[7] }}</td></tr>
+      <tr><th>Test 1</th><td>{{ student[8] }}/{{ student[9] }}</td></tr>
+      <tr><th>Test 2</th><td>{{ student[10] }}/{{ student[11] }}</td></tr>
+      <tr><th>Test 3</th><td>{{ student[12] }}/{{ student[13] }}</td></tr>
+      <tr><th>Total</th><td>{{ student[14] }}/{{ student[15] }}</td></tr>
+      <tr><th>Average %</th><td>{{ student[16] }}%</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>
